@@ -1,0 +1,103 @@
+// all of these should be quite self-explanatory
+"ranks"
+{
+	"competitive_rank"	"18"
+	"competitive_wins"	"666"
+	"wingman_rank"	"18"
+	"wingman_wins"	"777"
+	"dangerzone_rank"	"15"
+	"dangerzone_wins"	"888"
+}
+
+"vac_banned"	"0"
+"cmd_friendly"	"666"
+"cmd_teaching"	"777"
+"cmd_leader"	"888"
+"player_level"	"39"
+"player_cur_xp"	"4999"
+
+// 1 reports the account as prime (unchanged behavior), 0 reports it as non-prime
+"prime_status"	"1"
+
+// these are the same weights valve uses
+"rarity_weights"
+{
+	"1"	"10000000"
+	"2"	"2000000"
+	"3"	"400000"
+	"4"	"80000"
+	"5"	"16000"
+	"6"	"3200"
+	"99"	"1280"
+}
+
+// remove keys, cases, stickers, etc. after they've been used
+"destroy_used_items"	"1"
+
+// steam related options
+
+// specifies what app id to use for the game. csgo/steam.inf is automatically modified if necessary, and the SteamAppId
+// environment variable is set. when using csgo_gc, this is the only thing you need to modify to switch app ids
+"appid_override"	"4465480" // new csgo appid
+
+// only show servers with the "csgo_gc" tag in the server browser
+"show_csgo_gc_servers_only"	"1"
+
+// make the final CS:GO client show its built-in Overwatch tab with a simulated case
+// this enables the tab UI only; evidence download and verdict submission are not implemented
+"overwatch_enabled"	"0"
+
+// let the client load a Panorama frontend package (csgo/panorama/code.pbin) whose
+// RSA signature does not verify, so a repacked frontend with Matchmaking UI works.
+// this patches the loaded panorama module in memory; nothing on disk is modified.
+// client only, and only panic-free on a recognised build: if the module layout is
+// not the one this was written against, nothing is patched and a line is logged.
+"allow_unsigned_panorama"	"0"
+
+// GC Matchmaking (GCMM) Protocol, controlled by an external coordinator over RCON.
+// Enable on each client and the supported Windows x86 build 1575 server.
+// See examples/gcmm/README.md for setup and the reference coordinator.
+"gcmm"
+{
+	"enabled"	"0"
+}
+
+// matchmaking protocol probe (developer diagnostics). logs every matchmaking GC
+// message (9100-9199) in both directions to csgo_gc/mm_probe.log with a decoded
+// field dump. the mm_update / mm_reserve / mm_abandon RCON commands work either way.
+"mm_probe"	"0"
+
+// the Watch page uses the bundled legacy tournament archive by default.
+// AppID 730 can opt in to replies from the Valve GC over its own Steam session.
+// custom AppIDs always use the bundled archive, even with this option enabled.
+// welcome, inventory, store and matchmaking are handled by the local GC.
+//
+// hello_version is the client build advertised in the forwarded client hello, or 0
+// to forward the client's own. the real GC gates tournament data on the client
+// build, which is why a high value is what makes it answer at all. this only
+// affects the forwarded copy: the local welcome is still built by csgo_gc and
+// still advertises its own versions.
+"watch_passthrough"
+{
+	"enabled"		"0"
+	"hello_version"	"0"
+}
+
+// Source RCON requires a password for non-loopback bind addresses.
+// On loopback, an empty password accepts any Source RCON password.
+"rcon"
+{
+	"enabled"		"0"
+	"bind_address"	"127.0.0.1"
+	"port"			"37016"
+	"password"		""
+}
+
+// 0 = don't log anything
+// 1 = log to in-game console
+// 2 = log to in-game console and file (gc_log.txt)
+"log_output"	"1"
+
+// optionally load the item schema from another location
+// normally this should always be the path the game loads it from
+"item_schema_path"	"csgo/scripts/items/items_game.txt"
