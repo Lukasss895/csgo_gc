@@ -17,14 +17,9 @@ TOKEN = "zmen-toto-heslo"
 PORT = 8787
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gocounter.db")
 MAX_BYTES = 8 * 1024 * 1024
-DEFAULT_CONFIG = '''"ranks"
-{
-\t"competitive_rank"\t\t"0"
-\t"competitive_wins"\t\t"0"
-}
-"player_level"\t\t"1"
-"player_cur_xp"\t\t"0"
-'''
+_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "default_config.txt")
+# nova konta dostanu kopiu default_config.txt (uprav si ju: ranky, level, ...)
+DEFAULT_CONFIG = open(_DEFAULT, encoding="utf-8").read()
 
 
 def query(sql, args=()):

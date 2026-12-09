@@ -205,7 +205,7 @@ ItemSchema::ItemSchema(bool loadFiles)
     {
         KeyValue unusualLootLists{ "unusual_loot_lists" };
 
-        if (unusualLootLists.ParseFromFile("csgo_gc/unusual_loot_lists.txt"))
+        if (unusualLootLists.ParseFromFile("GOCR_GC/unusual_loot_lists.txt"))
         {
             ParseLootLists(&unusualLootLists, true);
         }
@@ -228,13 +228,13 @@ ItemSchema::ItemSchema(bool loadFiles)
     {
         KeyValue gcLootLists{ "gc_loot_lists" };
 
-        if (gcLootLists.ParseFromFile("csgo_gc/gc_loot_lists.txt"))
+        if (gcLootLists.ParseFromFile("GOCR_GC/gc_loot_lists.txt"))
         {
             ParseLootLists(&gcLootLists, false);
         }
         else
         {
-            Platform::Print("csgo_gc/gc_loot_lists.txt not found, server-only loot lists will be unavailable\n");
+            Platform::Print("GOCR_GC/gc_loot_lists.txt not found, server-only loot lists will be unavailable\n");
         }
     }
 

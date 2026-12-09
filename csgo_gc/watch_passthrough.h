@@ -4,7 +4,7 @@
 
 // Watch page passthrough (issue #152).
 //
-// With "watch_passthrough" enabled in csgo_gc/config.txt and AppID 730, the
+// With "watch_passthrough" enabled in GOCR_GC/config.txt and AppID 730, the
 // client hello and tournament requests go to the real Valve GC on the game's
 // Steam pipe. Tournament replies are folded into the local message queue.
 // Inventory, the store and matchmaking stay local. The upstream welcome and

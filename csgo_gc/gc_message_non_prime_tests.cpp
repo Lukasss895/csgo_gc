@@ -8,7 +8,7 @@ bool NonPrimeStatusFreezesReportedElevatedState()
     constexpr uint64_t SteamId = 76561197960265729ull;
 
     // This process is launched with a dedicated working directory whose
-    // csgo_gc/config.txt disables prime_status, since GetConfig() latches
+    // GOCR_GC/config.txt disables prime_status, since GetConfig() latches
     // on first use and cannot switch configurations within one process.
     bool valid = GetConfig().m_primeStatus == false;
     {
@@ -36,6 +36,6 @@ bool NonPrimeStatusFreezesReportedElevatedState()
         valid &= foundAccount && foundPersona;
     }
 
-    TestFilesystem::RemoveFile("csgo_gc/inventory.txt");
+    TestFilesystem::RemoveFile("GOCR_GC/inventory.txt");
     return valid;
 }

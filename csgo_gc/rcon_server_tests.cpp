@@ -68,7 +68,7 @@ bool WriteConfig(bool withPassword = true, const char *bindAddress = "192.0.2.1"
     {
         rcon.AddString("password", "test-password");
     }
-    return config.WriteToFile("csgo_gc/config.txt");
+    return config.WriteToFile("GOCR_GC/config.txt");
 }
 
 bool WaitForLog(std::string_view fragment)
@@ -300,7 +300,7 @@ int main(int argc, char **argv)
         success &= FinishedConnectionThreadsAreReapedWithoutBlocking();
     }
 
-    TestFilesystem::RemoveFile("csgo_gc/config.txt");
+    TestFilesystem::RemoveFile("GOCR_GC/config.txt");
     TestFilesystem::RemoveDirectory("csgo_gc");
     return success ? 0 : 1;
 }

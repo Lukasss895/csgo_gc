@@ -11,7 +11,7 @@
 
 #include <bit>
 
-constexpr const char *InventoryFilePath = "csgo_gc/inventory.txt";
+constexpr const char *InventoryFilePath = "GOCR_GC/inventory.txt";
 constexpr uint64_t StatsSubscriptionCycleSeconds = 30ull * 24 * 60 * 60;
 
 static std::optional<uint64_t> StorageReference(const CSOEconItem &item,

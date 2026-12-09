@@ -7,7 +7,7 @@
 // accept" by recording matchmaking-range GC messages at the Steam GC boundary,
 // and by building the GC->client messages (9104/9107/9112) a tester injects
 // over RCON. Nothing here changes behavior unless "mm_probe" is enabled in
-// csgo_gc/config.txt or a tester issues an mm_* RCON command.
+// GOCR_GC/config.txt or a tester issues an mm_* RCON command.
 
 namespace MMProbe
 {
@@ -15,7 +15,7 @@ namespace MMProbe
 constexpr uint32_t FirstMatchmakingMessage = 9100;
 constexpr uint32_t LastMatchmakingMessage = 9199;
 
-constexpr const char *LogPath = "csgo_gc/mm_probe.log";
+constexpr const char *LogPath = "GOCR_GC/mm_probe.log";
 
 bool IsMatchmakingMessage(uint32_t type);
 

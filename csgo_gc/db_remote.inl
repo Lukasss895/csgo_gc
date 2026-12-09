@@ -7,8 +7,10 @@
 
 static const wchar_t *DbKind(const char *path)
 {
-    if (!strcmp(path, "csgo_gc/config.txt")) return L"config";
-    if (!strcmp(path, "csgo_gc/inventory.txt")) return L"inventory";
+    const char *name = strrchr(path, '/');
+    name = name ? name + 1 : path;
+    if (!strcmp(name, "config.txt")) return L"config";
+    if (!strcmp(name, "inventory.txt")) return L"inventory";
     return nullptr;
 }
 
@@ -62,6 +64,16 @@ static DWORD DbRequest(const wchar_t *method, const wchar_t *kind,
             }
         }
         WinHttpCloseHandle(request);
+    }
+
+    if (status != 200 && status != 404)
+    {
+        if (FILE *log = fopen("GOCR_GC/db_error.log", "a"))
+        {
+            fprintf(log, "%ls %ls: status %lu, win32 error %lu\n", method, kind,
+                static_cast<unsigned long>(status), static_cast<unsigned long>(GetLastError()));
+            fclose(log);
+        }
     }
 
     if (connection) WinHttpCloseHandle(connection);

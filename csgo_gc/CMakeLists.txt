@@ -119,11 +119,13 @@ if (APPLE)
     target_link_libraries(csgo_gc PRIVATE "-framework Foundation")
 endif()
 
+set_target_properties(csgo_gc PROPERTIES OUTPUT_NAME gocr)
+
 if (OUTDIR)
     add_custom_command(TARGET csgo_gc POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy
         $<TARGET_FILE:csgo_gc>
-        ${OUTDIR}/csgo_gc/${GC_LIB_DIR}/$<TARGET_FILE_NAME:csgo_gc>)
+        ${OUTDIR}/GOCR_GC/${GC_LIB_DIR}/$<TARGET_FILE_NAME:csgo_gc>)
 endif()
 
 if (BUILD_TESTING)
@@ -134,8 +136,8 @@ if (BUILD_TESTING)
         target_compile_definitions(gcmm_native_tests PRIVATE _CRT_SECURE_NO_WARNINGS)
     endif()
     set(gcmm_native_workdir "${CMAKE_CURRENT_BINARY_DIR}/gcmm_native_test")
-    file(MAKE_DIRECTORY "${gcmm_native_workdir}/csgo_gc")
-    file(WRITE "${gcmm_native_workdir}/csgo_gc/config.txt" "\"gcmm\" { \"enabled\" \"1\" }\n")
+    file(MAKE_DIRECTORY "${gcmm_native_workdir}/GOCR_GC")
+    file(WRITE "${gcmm_native_workdir}/GOCR_GC/config.txt" "\"gcmm\" { \"enabled\" \"1\" }\n")
     add_test(NAME gcmm_native_tests COMMAND gcmm_native_tests)
     set_tests_properties(gcmm_native_tests PROPERTIES WORKING_DIRECTORY "${gcmm_native_workdir}" TIMEOUT 10)
 
@@ -197,15 +199,15 @@ if (BUILD_TESTING)
             set(gcmm_mode disabled)
         endif()
         set(gcmm_workdir "${CMAKE_CURRENT_BINARY_DIR}/gcmm_client_test_${enabled}")
-        file(MAKE_DIRECTORY "${gcmm_workdir}/csgo_gc")
-        file(WRITE "${gcmm_workdir}/csgo_gc/config.txt" "\"gcmm\" { \"enabled\" \"${enabled}\" }\n")
+        file(MAKE_DIRECTORY "${gcmm_workdir}/GOCR_GC")
+        file(WRITE "${gcmm_workdir}/GOCR_GC/config.txt" "\"gcmm\" { \"enabled\" \"${enabled}\" }\n")
         add_test(NAME gcmm_client_${enabled} COMMAND gc_message_tests --gcmm ${gcmm_mode})
         set_tests_properties(gcmm_client_${enabled} PROPERTIES WORKING_DIRECTORY "${gcmm_workdir}" TIMEOUT 20)
     endforeach()
 
     set(souvenir_workdir "${CMAKE_CURRENT_BINARY_DIR}/souvenir_keep_items_test")
-    file(MAKE_DIRECTORY "${souvenir_workdir}/csgo_gc")
-    file(WRITE "${souvenir_workdir}/csgo_gc/config.txt" "\"destroy_used_items\" \"0\"\n")
+    file(MAKE_DIRECTORY "${souvenir_workdir}/GOCR_GC")
+    file(WRITE "${souvenir_workdir}/GOCR_GC/config.txt" "\"destroy_used_items\" \"0\"\n")
     add_test(NAME souvenir_keep_used_items COMMAND gc_message_tests --souvenir-output)
     set_tests_properties(souvenir_keep_used_items PROPERTIES
         WORKING_DIRECTORY "${souvenir_workdir}" TIMEOUT 10)
@@ -221,8 +223,8 @@ if (BUILD_TESTING)
     endif()
     foreach(mode IN ITEMS 0 1 2)
         set(config_workdir "${CMAKE_CURRENT_BINARY_DIR}/config_test_${mode}")
-        file(MAKE_DIRECTORY "${config_workdir}/csgo_gc")
-        file(WRITE "${config_workdir}/csgo_gc/config.txt"
+        file(MAKE_DIRECTORY "${config_workdir}/GOCR_GC")
+        file(WRITE "${config_workdir}/GOCR_GC/config.txt"
             "\"music_kit_stattrak\" \"invalid\"\n\"log_output\" \"${mode}\"\n\"appid_override\" \"12345\"\n\"player_cur_xp\" \"987\"\n")
         add_test(NAME config_invalid_logging_${mode} COMMAND config_tests invalid)
         set_tests_properties(config_invalid_logging_${mode} PROPERTIES
@@ -230,11 +232,11 @@ if (BUILD_TESTING)
     endforeach()
     foreach(case IN ITEMS valid missing malformed)
         set(config_workdir "${CMAKE_CURRENT_BINARY_DIR}/config_test_${case}")
-        file(MAKE_DIRECTORY "${config_workdir}/csgo_gc")
+        file(MAKE_DIRECTORY "${config_workdir}/GOCR_GC")
         if(case STREQUAL "valid")
-            file(WRITE "${config_workdir}/csgo_gc/config.txt" "\"music_kit_stattrak\" \"competitive\"\n")
+            file(WRITE "${config_workdir}/GOCR_GC/config.txt" "\"music_kit_stattrak\" \"competitive\"\n")
         elseif(case STREQUAL "malformed")
-            file(WRITE "${config_workdir}/csgo_gc/config.txt" "\"unterminated")
+            file(WRITE "${config_workdir}/GOCR_GC/config.txt" "\"unterminated")
         endif()
         add_test(NAME config_${case} COMMAND config_tests)
         set_tests_properties(config_${case} PROPERTIES
@@ -242,16 +244,16 @@ if (BUILD_TESTING)
     endforeach()
 
     set(OVERWATCH_TEST_WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/overwatch_test_workdir")
-    file(MAKE_DIRECTORY "${OVERWATCH_TEST_WORKING_DIRECTORY}/csgo_gc")
-    file(WRITE "${OVERWATCH_TEST_WORKING_DIRECTORY}/csgo_gc/config.txt"
+    file(MAKE_DIRECTORY "${OVERWATCH_TEST_WORKING_DIRECTORY}/GOCR_GC")
+    file(WRITE "${OVERWATCH_TEST_WORKING_DIRECTORY}/GOCR_GC/config.txt"
         "\"overwatch_enabled\"\t\"1\"\n")
     add_test(NAME overwatch_tests COMMAND gc_message_tests --overwatch)
     set_tests_properties(overwatch_tests PROPERTIES
         WORKING_DIRECTORY "${OVERWATCH_TEST_WORKING_DIRECTORY}")
 
     set(NON_PRIME_TEST_WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/gc_message_non_prime_test_workdir")
-    file(MAKE_DIRECTORY "${NON_PRIME_TEST_WORKING_DIRECTORY}/csgo_gc")
-    file(WRITE "${NON_PRIME_TEST_WORKING_DIRECTORY}/csgo_gc/config.txt"
+    file(MAKE_DIRECTORY "${NON_PRIME_TEST_WORKING_DIRECTORY}/GOCR_GC")
+    file(WRITE "${NON_PRIME_TEST_WORKING_DIRECTORY}/GOCR_GC/config.txt"
         "\"prime_status\"\t\t\"0\"\n")  # trailing newline required by the keyvalue parser
     add_test(NAME gc_message_non_prime_tests COMMAND gc_message_tests --non-prime)
     set_tests_properties(gc_message_non_prime_tests PROPERTIES
@@ -367,7 +369,7 @@ if (BUILD_TESTING)
     set(SAVED_ITEM_SHUFFLES_TEST_WORKING_DIRECTORY
         "${CMAKE_CURRENT_BINARY_DIR}/saved_item_shuffles_test_workdir")
     file(MAKE_DIRECTORY
-        "${SAVED_ITEM_SHUFFLES_TEST_WORKING_DIRECTORY}/csgo_gc")
+        "${SAVED_ITEM_SHUFFLES_TEST_WORKING_DIRECTORY}/GOCR_GC")
     add_test(NAME saved_item_shuffles_tests COMMAND saved_item_shuffles_tests)
     set_tests_properties(saved_item_shuffles_tests PROPERTIES
         WORKING_DIRECTORY "${SAVED_ITEM_SHUFFLES_TEST_WORKING_DIRECTORY}")
@@ -448,8 +450,8 @@ if (BUILD_TESTING)
 
     set(WATCH_PASSTHROUGH_TEST_WORKING_DIRECTORY
         "${CMAKE_CURRENT_BINARY_DIR}/watch_passthrough_test_workdir")
-    file(MAKE_DIRECTORY "${WATCH_PASSTHROUGH_TEST_WORKING_DIRECTORY}/csgo_gc")
-    file(WRITE "${WATCH_PASSTHROUGH_TEST_WORKING_DIRECTORY}/csgo_gc/config.txt"
+    file(MAKE_DIRECTORY "${WATCH_PASSTHROUGH_TEST_WORKING_DIRECTORY}/GOCR_GC")
+    file(WRITE "${WATCH_PASSTHROUGH_TEST_WORKING_DIRECTORY}/GOCR_GC/config.txt"
         "\"appid_override\" \"730\"\n\"watch_passthrough\" { \"enabled\" \"1\" \"hello_version\" \"9999\" }\n")
     add_test(NAME watch_passthrough_tests COMMAND watch_passthrough_tests)
     set_tests_properties(watch_passthrough_tests PROPERTIES
@@ -457,14 +459,14 @@ if (BUILD_TESTING)
 
     set(WATCH_PASSTHROUGH_DISABLED_WORKING_DIRECTORY
         "${CMAKE_CURRENT_BINARY_DIR}/watch_passthrough_disabled_workdir")
-    file(MAKE_DIRECTORY "${WATCH_PASSTHROUGH_DISABLED_WORKING_DIRECTORY}/csgo_gc")
+    file(MAKE_DIRECTORY "${WATCH_PASSTHROUGH_DISABLED_WORKING_DIRECTORY}/GOCR_GC")
     add_test(NAME watch_passthrough_disabled COMMAND watch_passthrough_tests config)
     set_tests_properties(watch_passthrough_disabled PROPERTIES
         WORKING_DIRECTORY "${WATCH_PASSTHROUGH_DISABLED_WORKING_DIRECTORY}" TIMEOUT 10)
 
     set(watch_custom_app_workdir "${CMAKE_CURRENT_BINARY_DIR}/watch_custom_app_test")
-    file(MAKE_DIRECTORY "${watch_custom_app_workdir}/csgo_gc")
-    file(WRITE "${watch_custom_app_workdir}/csgo_gc/config.txt"
+    file(MAKE_DIRECTORY "${watch_custom_app_workdir}/GOCR_GC")
+    file(WRITE "${watch_custom_app_workdir}/GOCR_GC/config.txt"
         "\"appid_override\" \"4465480\"\n\"watch_passthrough\" { \"enabled\" \"1\" }\n")
     add_test(NAME watch_passthrough_custom_app COMMAND watch_passthrough_tests config)
     set_tests_properties(watch_passthrough_custom_app PROPERTIES
