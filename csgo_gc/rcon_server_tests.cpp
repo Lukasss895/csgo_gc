@@ -54,7 +54,7 @@ std::vector<std::string> s_logMessages;
 
 bool WriteConfig(bool withPassword = true, const char *bindAddress = "192.0.2.1", int port = 37016)
 {
-    if (!TestFilesystem::MakeDirectory("csgo_gc"))
+    if (!TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -301,6 +301,6 @@ int main(int argc, char **argv)
     }
 
     TestFilesystem::RemoveFile("GOCR_GC/config.txt");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
     return success ? 0 : 1;
 }

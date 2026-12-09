@@ -1000,7 +1000,7 @@ static bool PlayerProfileRequestsReturnMinimalProfiles()
 
 static bool InventoryPersistenceProtectsFiles()
 {
-    constexpr const char *InventoryDirectory = "csgo_gc";
+    constexpr const char *InventoryDirectory = "GOCR_GC";
     constexpr const char *InventoryPath = "GOCR_GC/inventory.txt";
     constexpr std::string_view MalformedInventory{ "\"items\"\n{\n\"2\"\n{\n" };
 
@@ -1053,7 +1053,7 @@ static bool StatsSubscriptionDuplicatesKeepNewest()
     constexpr const char *InventoryPath = "GOCR_GC/inventory.txt";
 
     TestFilesystem::RemoveFile(InventoryPath);
-    if (!TestFilesystem::MakeDirectory("csgo_gc"))
+    if (!TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -1072,7 +1072,7 @@ static bool StatsSubscriptionDuplicatesKeepNewest()
     if (!inventoryKey.WriteToFile(InventoryPath))
     {
         TestFilesystem::RemoveFile(InventoryPath);
-        TestFilesystem::RemoveDirectory("csgo_gc");
+        TestFilesystem::RemoveDirectory("GOCR_GC");
         return false;
     }
 
@@ -1112,7 +1112,7 @@ static bool StatsSubscriptionDuplicatesKeepNewest()
     }
 
     TestFilesystem::RemoveFile(InventoryPath);
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
     return valid;
 }
 
@@ -1205,7 +1205,7 @@ static std::unordered_map<uint64_t, uint32_t> SnapshotDefaultEquips(Inventory &i
 
 static bool WriteLoadoutFixture()
 {
-    if (!TestFilesystem::MakeDirectory("csgo_gc"))
+    if (!TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -1323,7 +1323,7 @@ static bool LoadoutStateTransitionsPreserveClassesAndSwapSlots()
     }
 
     TestFilesystem::RemoveFile("GOCR_GC/inventory.txt");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
     return valid;
 }
 
@@ -1509,7 +1509,7 @@ static bool GameServerInventoryUpdatesOnlyIncludeEquipment()
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
     TestFilesystem::RemoveFile("GOCR_GC/inventory.txt");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
     return valid;
 }
 
@@ -1517,7 +1517,7 @@ static bool SOCacheVersionNegotiationAndRefresh()
 {
     constexpr uint64_t SteamId = 76561197960265729ull;
     TestFilesystem::RemoveFile("GOCR_GC/inventory.txt");
-    if (!TestFilesystem::MakeDirectory("csgo_gc"))
+    if (!TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -1611,7 +1611,7 @@ static bool SOCacheVersionNegotiationAndRefresh()
     }
 
     TestFilesystem::RemoveFile("GOCR_GC/inventory.txt");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
     return valid;
 }
 
@@ -1624,7 +1624,7 @@ static void RemoveCustomizationFixtures()
     TestFilesystem::RemoveDirectory("csgo/scripts/items");
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
 }
 
 static bool ParseItemObject(const CMsgSOSingleObject &object, CSOEconItem &item);
@@ -1634,7 +1634,7 @@ static bool WriteCasketFixture(uint64_t steamId)
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -2026,7 +2026,7 @@ static bool WriteCustomizationFixtures()
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -2443,7 +2443,7 @@ static void RemoveStatTrakFixtures()
     TestFilesystem::RemoveDirectory("csgo/scripts/items");
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
 }
 
 static bool WriteStatTrakFixtures()
@@ -2451,7 +2451,7 @@ static bool WriteStatTrakFixtures()
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -2529,7 +2529,7 @@ static bool ItemAcknowledgementPreservesAttributeBits()
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -2675,7 +2675,7 @@ static bool MegaBundlesCreateAllEventPacks()
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         RemoveStatTrakFixtures();
         return false;
@@ -3043,7 +3043,7 @@ static bool WriteStoreFixtures()
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -3112,7 +3112,7 @@ static void RemoveStoreFixtures()
     TestFilesystem::RemoveDirectory("csgo/scripts/items");
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
 }
 
 static bool StorePurchasesFinalizeTransactionally()
@@ -3744,7 +3744,7 @@ static void RemovePrestigeFixtures()
     TestFilesystem::RemoveDirectory("csgo/scripts/items");
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
 }
 
 static bool WriteTextFile(const char *path, std::string_view contents)
@@ -3765,7 +3765,7 @@ static bool WritePrestigeFixtures(std::string_view versionDate)
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -4138,7 +4138,7 @@ static void RemoveTournamentAccessFixtures()
     TestFilesystem::RemoveDirectory("csgo/scripts/items");
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
 }
 
 static bool WriteTournamentAccessFixtures(std::initializer_list<uint32_t> inventoryDefIndexes)
@@ -4146,7 +4146,7 @@ static bool WriteTournamentAccessFixtures(std::initializer_list<uint32_t> invent
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -4608,7 +4608,7 @@ static void RemoveSeasonalOperationFixtures()
     TestFilesystem::RemoveDirectory("csgo/scripts/items");
     TestFilesystem::RemoveDirectory("csgo/scripts");
     TestFilesystem::RemoveDirectory("csgo");
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
 }
 
 static bool WriteSeasonalOperationFixtures()
@@ -4616,7 +4616,7 @@ static bool WriteSeasonalOperationFixtures()
     if (!TestFilesystem::MakeDirectory("csgo")
         || !TestFilesystem::MakeDirectory("csgo/scripts")
         || !TestFilesystem::MakeDirectory("csgo/scripts/items")
-        || !TestFilesystem::MakeDirectory("csgo_gc"))
+        || !TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -4962,7 +4962,7 @@ static bool EventFavoritesPersistAndPreserveRequestJobs()
     constexpr uint64_t SteamId = 76561197960265729ull;
     constexpr const char *InventoryPath = "GOCR_GC/inventory.txt";
     TestFilesystem::RemoveFile(InventoryPath);
-    if (!TestFilesystem::MakeDirectory("csgo_gc"))
+    if (!TestFilesystem::MakeDirectory("GOCR_GC"))
     {
         return false;
     }
@@ -4998,7 +4998,7 @@ static bool EventFavoritesPersistAndPreserveRequestJobs()
     }
 
     TestFilesystem::RemoveFile(InventoryPath);
-    TestFilesystem::RemoveDirectory("csgo_gc");
+    TestFilesystem::RemoveDirectory("GOCR_GC");
     return valid;
 }
 
