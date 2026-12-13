@@ -56,9 +56,11 @@ DLL_EXPORT int RuntimeCheck(int nType, int nFlags)
 typedef int (*OldLauncherMain_t)(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd);
 typedef int (*NewLauncherMain_t)(bool bSecure, HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd);
 
-// Signature verified against LauncherMain in the final supported CS:GO client.
-// Unknown client launchers fail closed instead of guessing their ABI.
-static bool HasSupportedLauncherMainSignature(const void *entryPoint)
+// The final legacy client added a leading bool bSecure argument to
+// LauncherMain. Older clients, including the 2016 client, use the original
+// four-argument entry point. Only select the new ABI when its prologue is
+// positively identified; otherwise retain the legacy call convention.
+static bool UsesNewLauncherMainAbi(const void *entryPoint)
 {
 #if defined(DEDICATED) || !defined(_M_IX86)
     return false;
@@ -89,13 +91,9 @@ static void ErrorMessageBox(const wchar_t *format, ...)
     MessageBoxW(nullptr, buffer, L"csgo_gc", MB_OK | MB_ICONERROR);
 }
 
-static const wchar_t *LastErrorString()
+static const wchar_t *ErrorString(DWORD error)
 {
     static wchar_t buffer[4096];
-
-    buffer[0] = '\0';
-
-    int error = GetLastError();
 
     int result = FormatMessageW(
         FORMAT_MESSAGE_FROM_SYSTEM
@@ -108,27 +106,35 @@ static const wchar_t *LastErrorString()
         std::size(buffer),
         nullptr);
 
-    if (!result)
-    {
-        _snwprintf_s(buffer, std::size(buffer), L"Unknown error (%d)", error);
-    }
-
-    return buffer;
+    return result ? buffer : L"Unknown error";
 }
 
-static void *LoadModuleAndFindSymbol(const wchar_t *abosoluteModulePath, const char *symbol)
+static void *LoadModuleAndFindSymbol(const wchar_t *absoluteModulePath, const char *symbol)
 {
-    HMODULE module = LoadLibraryExW(abosoluteModulePath, nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+    HMODULE module = LoadLibraryExW(absoluteModulePath, nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
     if (!module)
     {
-        ErrorMessageBox(L"Could not load '%s':\n%s", abosoluteModulePath, LastErrorString());
+        const DWORD error = GetLastError();
+        const wchar_t *hint = L"";
+        if (error == ERROR_PROC_NOT_FOUND)
+        {
+            hint = L"\nA required function is missing from a dependency. Check Windows and DLL versions.";
+        }
+        else if (error == ERROR_MOD_NOT_FOUND)
+        {
+            hint = L"\nCheck that this DLL and its dependencies are installed.";
+        }
+        ErrorMessageBox(L"Could not load '%ls':\nWin32 error %lu: %ls%ls",
+            absoluteModulePath, error, ErrorString(error), hint);
         return nullptr;
     }
 
     void *function = GetProcAddress(module, symbol);
     if (!function)
     {
-        ErrorMessageBox(L"Could not find '%S' from '%s':\n%s", symbol, abosoluteModulePath, LastErrorString());
+        const DWORD error = GetLastError();
+        ErrorMessageBox(L"Could not find '%S' in '%ls':\nWin32 error %lu: %ls",
+            symbol, absoluteModulePath, error, ErrorString(error));
         return nullptr;
     }
 
@@ -143,7 +149,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     DWORD baseDirLength = GetModuleFileNameW(nullptr, baseDir, std::size(baseDir));
     if (!baseDirLength || baseDirLength == std::size(baseDir))
     {
-        ErrorMessageBox(L"GetModuleFileName failed:\n%ls", LastErrorString());
+        const DWORD error = GetLastError();
+        ErrorMessageBox(L"GetModuleFileName failed:\nWin32 error %lu: %ls", error, ErrorString(error));
         return 1;
     }
 
@@ -183,8 +190,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         return 1;
     }
 
-    _snwprintf_s(modulePath, std::size(modulePath), L"%ls\\GOCR_GC\\" GC_LIB_DIR "\\"
-                                                    "gocr" GC_LIB_EXTENSION,
+    _snwprintf_s(modulePath, std::size(modulePath), L"%ls\\csgo_gc\\" GC_LIB_DIR "\\"
+                                                    "csgo_gc" GC_LIB_EXTENSION,
         baseDir);
     InstallGC_t InstallGC = (InstallGC_t)LoadModuleAndFindSymbol(modulePath, "InstallGC");
     if (!InstallGC)
@@ -202,12 +209,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 #if defined(DEDICATED)
     return reinterpret_cast<OldLauncherMain_t>(LauncherMain)(hInstance, hPrevInstance, lpCmdLine, nShowCmd);
 #else
-    if (!HasSupportedLauncherMainSignature(LauncherMain))
+    if (UsesNewLauncherMainAbi(LauncherMain))
     {
-        ErrorMessageBox(L"Unsupported LauncherMain ABI");
-        return 1;
+        return reinterpret_cast<NewLauncherMain_t>(LauncherMain)(true, hInstance, hPrevInstance, lpCmdLine, nShowCmd);
     }
 
-    return reinterpret_cast<NewLauncherMain_t>(LauncherMain)(true, hInstance, hPrevInstance, lpCmdLine, nShowCmd);
+    // Legacy CS:GO launchers, including 2016 builds, use this ABI.
+    return reinterpret_cast<OldLauncherMain_t>(LauncherMain)(hInstance, hPrevInstance, lpCmdLine, nShowCmd);
 #endif
 }
