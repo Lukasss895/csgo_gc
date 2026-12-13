@@ -8,4 +8,4 @@ enabled = true
 [[d1_databases]]
 binding = "DB"
 database_name = "gocounter_db"
-database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+database_id = "30c34121-2418-4a86-b57b-142b07434687"
