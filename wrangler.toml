@@ -1,0 +1,11 @@
+name = "gocounter-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-13"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gocounter_db"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
